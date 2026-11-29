@@ -1,0 +1,5 @@
+name = "gia-ph-d-ng-h-gi-ng-chu-n"
+compatibility_date = "2026-11-29"
+
+[assets]
+directory = "./public"

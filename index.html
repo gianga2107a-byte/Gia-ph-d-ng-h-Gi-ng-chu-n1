@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Đổi mật khẩu gia phả</title>
+<style>
+:root{--bg:#FAF6EE;--sf:#FFFDF8;--ink:#4A3324;--mut:#8A7566;--red:#8B1E2D;--gold:#C9A24B;--ln:#E7DCC6;--ok:#2F6B3C;--okbg:#E6F2E8;--erbg:#F8E3E5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#1D1612;--sf:#2A1F19;--ink:#F1E6D3;--mut:#B8A58F;--red:#A93245;--gold:#D9B565;--ln:#4A3A2E;--ok:#9AD3A6;--okbg:#1F3324;--erbg:#3E1F25;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px}
+main{max-width:640px;margin:0 auto}
+h1{font:700 26px Georgia,"Times New Roman",serif;color:var(--red);margin:6px 0 6px}
+@media(prefers-color-scheme:dark){h1,h2{color:var(--gold)}}
+h2{font:700 19px Georgia,"Times New Roman",serif;color:var(--red);margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:15px}
+.card{background:var(--sf);border:1px solid var(--ln);border-top:5px solid var(--red);border-radius:16px;padding:18px;margin-bottom:16px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input[type=password],input[type=text]{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=file]{width:100%;padding:8px;border:1.5px dashed var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button{min-height:44px;padding:9px 16px;border:0;border-radius:12px;background:var(--red);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+button.o{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+@media(prefers-color-scheme:dark){button.o{color:var(--gold);border-color:var(--gold)}}
+button[disabled]{opacity:.6;cursor:wait}
+.ck{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);margin:0}
+.msg{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14.5px;display:none;white-space:pre-line}
+.msg.ok{display:block;background:var(--okbg);color:var(--ok)}
+.msg.err{display:block;background:var(--erbg);color:var(--red)}
+@media(prefers-color-scheme:dark){.msg.err{color:#F0A0A8}}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+code{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:1px 6px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Đổi mật khẩu gia phả</h1>
+<p class="lead">Công cụ này chạy ngay trong trình duyệt của bạn. Mật khẩu và file <b>không</b> được gửi đi đâu cả. Dùng xong có thể đóng lại.</p>
+
+<section class="card" id="A">
+<h2>1. Bản Link (có màn hình nhập mật khẩu)</h2>
+<p class="sub">Dùng cho file <code>giapha-co-mat-khau.html</code>, tức bản đã mã hóa đang đăng ở link claude.ai.</p>
+<label for="aFile">Chọn file gia phả đã mã hóa</label>
+<input id="aFile" type="file" accept=".html,text/html">
+<label for="aOld">Mật khẩu cũ</label>
+<input id="aOld" type="password" autocomplete="off">
+<label for="aNew">Mật khẩu mới (tối thiểu 10 ký tự)</label>
+<input id="aNew" type="password" autocomplete="off">
+<label for="aNew2">Nhập lại mật khẩu mới</label>
+<input id="aNew2" type="password" autocomplete="off">
+<div class="row">
+<button id="aGo" type="button">Đổi mật khẩu và tải file mới</button>
+<button class="o" type="button" data-gen="A">Tạo mật khẩu ngẫu nhiên</button>
+<label class="ck"><input type="checkbox" data-show="A"> Hiện mật khẩu</label>
+</div>
+<div id="aMsg" class="msg" role="status"></div>
+<p class="note">Sau khi tải file mới, muốn đổi cả ở link claude.ai thì gửi file đó cho Claude trong cuộc trò chuyện và nhắn "đăng file này vào link cũ". Link vẫn giữ nguyên.</p>
+</section>
+
+<section class="card" id="B">
+<h2>2. Bản chạy trên máy bạn</h2>
+<p class="sub">Dùng cho file <code>giapha_server.py</code>.</p>
+<label for="bFile">Chọn file giapha_server.py</label>
+<input id="bFile" type="file" accept=".py,text/x-python,text/plain">
+<label for="bNew">Mật khẩu mới (tối thiểu 10 ký tự, chữ không dấu, số và ký tự thường)</label>
+<input id="bNew" type="password" autocomplete="off">
+<label for="bUser">Tên đăng nhập mới (không bắt buộc, để trống nếu giữ nguyên)</label>
+<input id="bUser" type="text" autocomplete="off">
+<div class="row">
+<button id="bGo" type="button">Đổi mật khẩu và tải file mới</button>
+<button class="o" type="button" data-gen="B">Tạo mật khẩu ngẫu nhiên</button>
+<label class="ck"><input type="checkbox" data-show="B"> Hiện mật khẩu</label>
+</div>
+<div id="bMsg" class="msg" role="status"></div>
+<p class="note">Tắt chương trình cũ (Ctrl + C), thay file mới vào chỗ file cũ rồi chạy lại <code>python giapha_server.py</code>. Nên tắt cả cloudflared và chạy lại để có link mới.</p>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const enc=new TextEncoder();
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const RE=/const D=\{s:"([A-Za-z0-9+\/=]+)",i:"([A-Za-z0-9+\/=]+)",c:"([A-Za-z0-9+\/=]+)",n:(\d+)\};/;
+const MIN=10;
+
+function msg(el,kind,text){el.className='msg '+kind;el.textContent=text}
+function busy(btn,on,label){btn.disabled=on;btn.textContent=on?'Đang xử lý...':label}
+async function readText(f){return new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function deriveKey(pw,salt,n,usage){
+  const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,usage);
+}
+function randomPassword(){
+  const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',L=a.length,lim=Math.floor(256/L)*L;
+  let out='';
+  while(out.length<15){const b=new Uint8Array(32);crypto.getRandomValues(b);for(const x of b){if(x<lim&&out.length<15)out+=a[x%L]}}
+  return out.match(/.{5}/g).join('-');
+}
+const need=()=>{if(!(window.crypto&&crypto.subtle)){throw new Error('Trình duyệt không hỗ trợ mã hóa. Hãy dùng Chrome, Edge hoặc Safari bản mới.')}};
+
+/* ---------- Tạo mật khẩu ngẫu nhiên và hiện/ẩn ---------- */
+document.querySelectorAll('[data-gen]').forEach(btn=>btn.addEventListener('click',()=>{
+  const k=btn.dataset.gen,pw=randomPassword();
+  if(k==='A'){$('#aNew').value=pw;$('#aNew2').value=pw}else{$('#bNew').value=pw}
+  const cb=$('[data-show="'+k+'"]');cb.checked=true;cb.dispatchEvent(new Event('change'));
+  msg($('#'+k.toLowerCase()+'Msg'),'ok','Đã tạo mật khẩu mới: '+pw+'\nHãy ghi lại mật khẩu này trước khi bấm đổi.');
+}));
+document.querySelectorAll('[data-show]').forEach(cb=>cb.addEventListener('change',()=>{
+  const sec=$('#'+cb.dataset.show);
+  sec.querySelectorAll('input[type=password],input[data-pw]').forEach(i=>{i.type=cb.checked?'text':'password';i.dataset.pw=1});
+}));
+
+/* ---------- 1. Bản Link ---------- */
+$('#aGo').addEventListener('click',async()=>{
+  const out=$('#aMsg'),btn=$('#aGo'),L='Đổi mật khẩu và tải file mới';
+  try{
+    need();
+    const f=$('#aFile').files[0],oldPw=$('#aOld').value,n1=$('#aNew').value,n2=$('#aNew2').value;
+    if(!f)throw new Error('Hãy chọn file gia phả đã mã hóa.');
+    if(!oldPw)throw new Error('Hãy nhập mật khẩu cũ.');
+    if(n1.length<MIN)throw new Error('Mật khẩu mới cần tối thiểu '+MIN+' ký tự.');
+    if(n1!==n2)throw new Error('Hai lần nhập mật khẩu mới chưa giống nhau.');
+    if(n1===oldPw)throw new Error('Mật khẩu mới đang trùng mật khẩu cũ.');
+    busy(btn,true,L);msg(out,'','');out.className='msg';
+    let text;try{text=await readText(f)}catch(e){throw new Error('Không đọc được file. Hãy chọn đúng file giapha-co-mat-khau.html.')}
+    const m=text.match(RE);
+    if(!m)throw new Error('Đây không phải file gia phả đã mã hóa. Hãy chọn file giapha-co-mat-khau.html (không phải file gốc chưa mã hóa).');
+    const salt=b64d(m[1]),iv=b64d(m[2]),ct=b64d(m[3]),n=+m[4];
+    let plain;
+    try{plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},await deriveKey(oldPw,salt,n,['decrypt']),ct))}
+    catch(e){throw new Error('Mật khẩu cũ không đúng.')}
+    const salt2=crypto.getRandomValues(new Uint8Array(16)),iv2=crypto.getRandomValues(new Uint8Array(12));
+    const ct2=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv2},await deriveKey(n1,salt2,n,['encrypt']),plain));
+    const D='const D={s:"'+b64e(salt2)+'",i:"'+b64e(iv2)+'",c:"'+b64e(ct2)+'",n:'+n+'};';
+    const result=text.replace(RE,()=>D);
+    // Tự kiểm tra: mật khẩu mới phải mở được
+    const chk=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv2},await deriveKey(n1,salt2,n,['decrypt']),ct2));
+    if(chk.length!==plain.length)throw new Error('Kiểm tra lại không khớp, file chưa được tải. Hãy thử lại.');
+    download('giapha-co-mat-khau.html',result,'text/html;charset=utf-8');
+    msg(out,'ok','Xong. Đã tải file giapha-co-mat-khau.html với mật khẩu mới.\nMật khẩu cũ không còn mở được file mới này.');
+  }catch(e){msg(out,'err',e.message)}
+  finally{busy(btn,false,L)}
+});
+
+/* ---------- 2. Bản chạy trên máy (giapha_server.py) ---------- */
+$('#bGo').addEventListener('click',async()=>{
+  const out=$('#bMsg'),btn=$('#bGo'),L='Đổi mật khẩu và tải file mới';
+  try{
+    const f=$('#bFile').files[0],pw=$('#bNew').value,user=$('#bUser').value.trim();
+    if(!f)throw new Error('Hãy chọn file giapha_server.py.');
+    if(pw.length<MIN)throw new Error('Mật khẩu mới cần tối thiểu '+MIN+' ký tự.');
+    if(!/^[\x21-\x7E]+$/.test(pw)||/["\\]/.test(pw))throw new Error('Mật khẩu chỉ dùng chữ không dấu, số và ký tự thường, không dùng dấu " hoặc \\ và không có dấu cách.');
+    if(user&&!/^[A-Za-z0-9._-]+$/.test(user))throw new Error('Tên đăng nhập chỉ dùng chữ không dấu, số, dấu chấm, gạch ngang hoặc gạch dưới.');
+    busy(btn,true,L);out.className='msg';
+    let text;try{text=await readText(f)}catch(e){throw new Error('Không đọc được file. Hãy chọn đúng file giapha_server.py.')}
+    const rePass=/^(PASS\s*=\s*)"[^"\n]*"/m;
+    if(!rePass.test(text)||!/HTML\s*=\s*r'''/.test(text))throw new Error('Đây không phải file giapha_server.py của gia phả. Không tìm thấy dòng PASS = "...".');
+    let result=text.replace(rePass,(_,a)=>a+'"'+pw+'"');
+    if(user){const reUser=/^(USER\s*=\s*)"[^"\n]*"/m;if(!reUser.test(result))throw new Error('Không tìm thấy dòng USER = "..." trong file.');result=result.replace(reUser,(_,a)=>a+'"'+user+'"')}
+    download('giapha_server.py',result,'text/x-python;charset=utf-8');
+    msg(out,'ok','Xong. Đã tải file giapha_server.py với mật khẩu mới'+(user?' và tên đăng nhập "'+user+'"':'')+'.\nThay file này vào chỗ file cũ rồi chạy lại.');
+  }catch(e){msg(out,'err',e.message)}
+  finally{busy(btn,false,L)}
+});
+</script>
+</body>
+</html>
